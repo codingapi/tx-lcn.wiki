@@ -4,6 +4,16 @@
 
 LCN原理: [LCN原理](LCN原理)
 
+LCN的故事: [LCN的故事](LCN的故事)
 
+LCN协议介绍:
+
+FQA:  
+
+TxClient使用说明:   
+
+TxManager使用说明:  
+
+TxManager集群部署说明:   
 
 更多资料整理中...
