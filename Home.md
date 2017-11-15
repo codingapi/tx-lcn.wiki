@@ -16,4 +16,6 @@ TxManager使用说明:
 
 TxManager集群部署说明:   
 
+LCN感谢的开发者：
+
 更多资料整理中...
