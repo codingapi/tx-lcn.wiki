@@ -6,10 +6,10 @@
 
 
 
-官网地址:![http://www.txlcn.org](http://www.txlcn.org)
+官网地址:[http://www.txlcn.org](http://www.txlcn.org)
 
 
-LCN原理: ![LCN原理](LCN原理.md)
+LCN原理: [LCN原理](LCN原理.md)
 
 
 
