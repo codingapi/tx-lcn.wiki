@@ -24,7 +24,7 @@ FQA: 暂无，收集中
 
 LCN的贡献开发者：
 
-[肖宇](https://github.com/yu199195),[fightingaman](https://github.com/fightingaman),吴鹏,[谭高羽](https://github.com/tangaoyu520hf)
+[肖宇](https://github.com/yu199195),[fightingaman](https://github.com/fightingaman),吴鹏,[谭高羽](https://github.com/tangaoyu520hf),[蒋文杰](https://github.com/jiangwenjie1989),[cico](https://github.com/cico216)
 
-首先要感谢各位的支持，也希望更多的开发者能给与更多的意见与指导。
+感谢各位的支持，也希望更多的开发者能给与更多的意见与指导。
 
