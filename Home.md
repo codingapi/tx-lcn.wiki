@@ -8,13 +8,14 @@ LCN的由来: [LCN的由来](LCN的由来)
 
 协议介绍: [通讯协议](通讯协议)
 
+TxClient使用说明:
+
+TxManager启动说明: [TxManager启动说明](TxManager启动说明) 
+
+TxManager集群说明: [TxManager集群说明](TxManager集群说明)   
+   
+
 FQA:  
-
-TxClient使用说明:   
-
-TxManager使用说明:  
-
-TxManager集群部署说明:   
 
 LCN感谢的开发者：
 
