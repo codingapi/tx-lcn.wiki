@@ -4,7 +4,7 @@
 
 LCN原理: [LCN原理](LCN原理)
 
-LCN的故事: [LCN的故事](LCN的故事)
+LCN的由来: [LCN的由来](LCN的由来)
 
 LCN协议介绍:
 
