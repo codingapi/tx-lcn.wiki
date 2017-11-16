@@ -3,7 +3,7 @@
 
 原理图:
 
-![ ](district.png)
+![ ](static/district.png)
 
 1. 配置Redis集群
 

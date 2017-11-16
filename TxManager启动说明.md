@@ -101,7 +101,7 @@ tm.compensate.tryTime=30
 然后访问`http://127.0.0.1:8899/index.html` 正常如下：
 
 
-![ ](tx-manager.png)
+![ ](static/tx-manager.png)
 
 
 
