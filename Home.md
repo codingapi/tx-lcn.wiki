@@ -1,4 +1,5 @@
 
+
 官网地址:[http://www.txlcn.org](http://www.txlcn.org)
 
 
@@ -8,15 +9,17 @@ LCN的由来: [LCN的由来](LCN的由来)
 
 协议介绍: [通讯协议](通讯协议)
 
-TxClient使用说明:
+TxClient使用说明: [TxClient使用说明](TxClient使用说明) 
 
 TxManager启动说明: [TxManager启动说明](TxManager启动说明) 
 
 TxManager集群说明: [TxManager集群说明](TxManager集群说明)   
-   
 
-FQA:  
+LCN的贡献开发者：
 
-LCN感谢的开发者：
+[肖宇](https://github.com/yu199195),[fightingaman](https://github.com/fightingaman),吴鹏,[谭高羽](https://github.com/tangaoyu520hf)
 
-更多资料整理中...
+首先要感谢各位的支持，也希望更多的开发者能给与更多的意见与指导。
+
+
+FQA: 暂无，收集中
