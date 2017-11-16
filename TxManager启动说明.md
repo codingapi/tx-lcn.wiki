@@ -8,7 +8,7 @@
 [tx-manager.zip](http://pan.baidu.com/s/1cLKAeE)
 
 eureka.jar地址：   
-[eureka.jar](http://pan.baidu.com/s/1cLKAeE)
+[eureka.jar](http://pan.baidu.com/s/1hsb7inE)
 
 ## 使用教程
 1. 启动redis服务
