@@ -2,11 +2,11 @@
 官网地址:[http://www.txlcn.org](http://www.txlcn.org)
 
 
-LCN原理: [LCN原理](LCN原理)
+原理介绍: [原理介绍](LCN原理)
 
 LCN的由来: [LCN的由来](LCN的由来)
 
-LCN协议介绍:
+协议介绍:
 
 FQA:  
 
