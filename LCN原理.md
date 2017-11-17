@@ -65,7 +65,7 @@ TxClient的代理连接池实现了`javax.sql.DataSource`接口，并重写了`c
 
 若他们的调用关系是这样的情况
 
-![ ](static/type_a.png)  
+![ ](static/type_b.png)  
 
 此时发生参与方B出现异常时他们的时序图为：
 
