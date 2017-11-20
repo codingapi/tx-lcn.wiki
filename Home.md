@@ -2,6 +2,7 @@
 
 官网地址:[http://www.txlcn.org](http://www.txlcn.org)
 
+视频版原理介绍：[http://www.txlcn.org/v4/index.html](http://www.txlcn.org/v4/index.html)
 
 原理介绍: [原理介绍](LCN原理)
 
