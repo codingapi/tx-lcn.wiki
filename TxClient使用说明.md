@@ -19,7 +19,7 @@ LCN 框架在4.0上做了很大的改动就是对于代码架构上，4.0以后�
 <dependency>
     <groupId>com.codingapi</groupId>
     <artifactId>tx-client</artifactId>
-    <version>1.0.0</version>
+    <version>4.0.1</version>
 </dependency>
 
 ```
@@ -32,13 +32,13 @@ LCN 框架在4.0上做了很大的改动就是对于代码架构上，4.0以后�
 <dependency>
     <groupId>com.codingapi</groupId>
     <artifactId>tx-plugins-nodb</artifactId>
-    <version>1.0.0</version>
+    <version>4.0.1</version>
 </dependency>
 
 <dependency>
     <groupId>com.codingapi</groupId>
     <artifactId>tx-plugins-db</artifactId>
-    <version>1.0.0</version>
+    <version>4.0.1</version>
 </dependency>
 
 ```
@@ -52,14 +52,14 @@ LCN 框架在4.0上做了很大的改动就是对于代码架构上，4.0以后�
 <dependency>
 	<groupId>com.codingapi</groupId>
 	<artifactId>transaction-springcloud</artifactId>
-	<version>1.0.0</version>
+	<version>4.0.1</version>
 </dependency>
 
 
 <dependency>
     <groupId>com.codingapi</groupId>
     <artifactId>transaction-dubbo</artifactId>
-    <version>1.0.0</version>
+    <version>4.0.1</version>
 </dependency>
 
 ```
