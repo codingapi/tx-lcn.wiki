@@ -23,7 +23,7 @@ v1.0设计原理  - LCN的第一个版本
 
 [v3.0设计原理](https://github.com/1991wangliang/tx-lcn/wiki/V3.0) -将事务控制权转移给代理连接池
 
-[v4.0设计原理](https://github.com/codingapi/tx-lcn/wiki/LCN原理)   -优化补偿机制，增加补偿管理后台
+[v4.0设计原理](https://github.com/codingapi/tx-lcn/wiki/LCN原理)   -增加补偿决策机制，增加补偿管理后台
 
 
 
