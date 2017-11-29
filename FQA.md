@@ -1,5 +1,6 @@
-1. 手动打包的时候提示gpg加密失败错误。  
-A:将pom文件下的该段代码注释掉.
+1.  手动打包的时候提示gpg加密失败错误。 
+ 
+  A: 将pom文件下的该段代码注释掉.
 ```
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
