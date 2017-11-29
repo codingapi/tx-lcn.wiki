@@ -1,4 +1,4 @@
-### 手动打包(mvn clean install)的时候代码时，提示gpg加密失败错误。 
+### 手动打包(mvn clean install)的时候提示gpg加密失败错误 ?
  
   A: 将pom文件下的该段代码注释掉.
 ```
