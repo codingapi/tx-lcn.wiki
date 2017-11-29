@@ -16,7 +16,7 @@ TxManager启动说明: [TxManager启动说明](TxManager启动说明)
 
 TxManager集群说明: [TxManager集群说明](TxManager集群说明)   
 
-FQA: 暂无，收集中
+FQA: [FQA](FQA) 
 
 
 
