@@ -1,6 +1,8 @@
 
 ## TxManager集群说明
 
+可通过两种方式，方式一用nginx做负载均衡 
+
 原理图:
 
 ![ ](static/district.png)
@@ -18,4 +20,6 @@
 
 4. 修改各事务模块的tx.properties配置文件url地址参数为nginx负载均衡的地址。
 
+
+方式二通过服务发现的方式去实现，通过修改tx-manager的url地址改为服务名称，然后在复写`TxManagerHttpRequestService`的方式实现。
 
