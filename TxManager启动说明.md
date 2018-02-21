@@ -44,6 +44,7 @@ endpoints:
 
 ```
 
+
 #######################################txmanager-start#################################################
 #服务端口
 server.port=8899
@@ -132,6 +133,8 @@ tm.compensate.tryTime=30
 tm.auto.compensate.limit=20
 #######################################LCN-end#################################################
 
+
+
 ```
 
 
@@ -141,8 +144,27 @@ tm.auto.compensate.limit=20
 然后访问`http://127.0.0.1:8899/index.html` 正常如下：
 
 
-![ ](static/tx-manager.jpg)
+
+![输入图片说明](https://raw.githubusercontent.com/wiki/codingapi/tx-lcn/static/tx-manager.jpg "在这里输入图片标题")
 
 
 
+## FQA
 
+1. 如何修改服务发现依赖例如替换为zookeeper。
+
+修改pom依赖为zookeeper依赖
+
+重写MicroService的实现
+
+```
+public interface MicroService {
+
+    String  tmKey = "tx-manager";
+
+    TxServer getServer();
+
+    TxState getState();
+}
+
+```

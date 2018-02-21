@@ -2,49 +2,26 @@
 # TxClient使用说明
 
 
-### 4.0的插件机制
-
-LCN 框架在4.0上做了很大的改动就是对于代码架构上，4.0以后提供了插件机制的扩展。目前可以使用的两个插件是tx-plugins-db、tx-plugins-nodb 分别是关系型数据库事务的支持和没有事务模块的事务支持。
-
-
-在使用TxClient框架的时候需要先引用tx-client的maven包再就是db或者nodb的扩展包.
-
-请大家尽量使用最新发布版本的包
-
-
-下面是tx-client的maven包
+## 配置LCN的maven包
 
 ```
 
 <dependency>
     <groupId>com.codingapi</groupId>
     <artifactId>tx-client</artifactId>
-    <version>4.0.1</version>
-</dependency>
-
-```
-
-然后是db和nodb的插件扩展包
-
-
-```
-
-<dependency>
-    <groupId>com.codingapi</groupId>
-    <artifactId>tx-plugins-nodb</artifactId>
-    <version>4.0.1</version>
+    <version>{lcn.last.version}</version>
 </dependency>
 
 <dependency>
     <groupId>com.codingapi</groupId>
     <artifactId>tx-plugins-db</artifactId>
-    <version>4.0.1</version>
+    <version>{lcn.last.version}</version>
 </dependency>
 
 ```
 
 
-在根据自己项目的rpc方式不同选择对应springcloud或者dubbo的扩展支持
+再根据项目的rpc方式不同选择对应springcloud/dubbo/motan的扩展支持
 
 
 ```
@@ -52,15 +29,122 @@ LCN 框架在4.0上做了很大的改动就是对于代码架构上，4.0以后�
 <dependency>
 	<groupId>com.codingapi</groupId>
 	<artifactId>transaction-springcloud</artifactId>
-	<version>4.0.1</version>
+	<version>{lcn.last.version}</version>
 </dependency>
 
 
 <dependency>
     <groupId>com.codingapi</groupId>
     <artifactId>transaction-dubbo</artifactId>
-    <version>4.0.1</version>
+    <version>{lcn.last.version}</version>
 </dependency>
+
+<dependency>
+    <groupId>com.codingapi</groupId>
+    <artifactId>transaction-motan</artifactId>
+    <version>{lcn.last.version}</version>
+</dependency>
+
+
+```
+
+
+### 配置步骤 
+
+
+## 配置tx-manager的url地址。有两种方式
+
+方式一：
+使用默认方式是添加tx.properties文件，内容如下
+
+```
+
+#txmanager地址
+url=http://127.0.0.1:8899/tx/manager/
+
+```
+方式二：
+自定义url的配置.
+
+1. 编写配置文件到application.properties文件下key`tm.manager.url`如`tm.manager.url=http://127.0.0.1:8899/tx/manager/`。
+
+2. 复写读取配置文件的类`TxManagerTxUrlService`。
+
+```
+
+import com.codingapi.tx.config.service.TxManagerTxUrlService;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+
+@Service
+public class TxManagerTxUrlServiceImpl implements TxManagerTxUrlService{
+
+
+    @Value("${tm.manager.url}")
+    private String url;
+
+    @Override
+    public String getTxUrl() {
+        System.out.println("load tm.manager.url ");
+        return url;
+    }
+}
+
+```
+
+## 配置dubbo:consumer （dubbo与motan框架下） 
+   
+`<dubbo:consumer  filter="transactionFilter" />`
+
+
+
+## FQA
+
+1. springcloud下在使用feign的hystrix时需要设置策略为信号量模式.
+
+```
+
+feign.hystrix.enabled=true
+
+
+# 关于springcloud-hystrix机制 http://www.jianshu.com/p/b8d21248c9b1
+hystrix.command.default.execution.isolation.strategy= SEMAPHORE
+hystrix.command.default.execution.isolation.thread.timeoutInMilliseconds=5000
+
+
+```
+
+2. 如何将tx-manager的访问地址设置为服务发现的方式.
+
+复写`TxManagerHttpRequestService`自定义方法方式.
+
+```
+
+import com.codingapi.tx.netty.service.TxManagerHttpRequestService;
+import com.lorne.core.framework.utils.http.HttpUtils;
+import org.springframework.stereotype.Service;
+
+
+@Service
+public class TxManagerHttpRequestServiceImpl implements TxManagerHttpRequestService{
+
+    @Override
+    public String httpGet(String url) {
+        System.out.println("httpGet-start");
+        String res = HttpUtils.get(url);
+        System.out.println("httpGet-end");
+        return res;
+    }
+
+    @Override
+    public String httpPost(String url, String params) {
+        System.out.println("httpPost-start");
+        String res = HttpUtils.post(url,params);
+        System.out.println("httpPost-end");
+        return res;
+    }
+}
 
 ```
 
@@ -74,76 +158,4 @@ LCN 框架在4.0上做了很大的改动就是对于代码架构上，4.0以后�
 
 [dubbo版本](https://github.com/codingapi/dubbo-lcn-demo)
 
-
-
-### 配置步骤 
-
-
-1. 配置LCN的事务连接池
-
-```
-
-	@Bean
-	public LCNTransactionDataSource dataSource() {
-		DruidDataSource dataSource = new DruidDataSource();
-		dataSource.setUrl(env.getProperty("spring.datasource.url"));
-		dataSource.setUsername(env.getProperty("spring.datasource.username"));//用户名
-		dataSource.setPassword(env.getProperty("spring.datasource.password"));//密码
-		dataSource.setInitialSize(2);
-		dataSource.setMaxActive(20);
-		dataSource.setMinIdle(0);
-		dataSource.setMaxWait(60000);
-		dataSource.setValidationQuery("SELECT 1");
-		dataSource.setTestOnBorrow(false);
-		dataSource.setTestWhileIdle(true);
-		dataSource.setPoolPreparedStatements(false);
-
-		LCNTransactionDataSource dataSourceProxy = new LCNTransactionDataSource();
-		dataSourceProxy.setDataSource(dataSource);
-		dataSourceProxy.setMaxCount(10);
-		return dataSourceProxy;
-	}
-	
-
-```
-
-
-2. 配置事务的切面，以及LCN的切面等级。LCN的切面等级必须要高于本地事务的等级。
-
-```
-
-@Aspect
-@Component
-public class TxTransactionInterceptor  implements Ordered {
-
-
-    @Override
-    public int getOrder() {
-        return 1;
-    }
-
-    @Autowired
-    private TxManagerInterceptor txManagerInterceptor;
-
-    @Around("execution(* com.example.demo.service.impl.*Impl.*(..))")
-    public Object around(ProceedingJoinPoint point)throws Throwable{
-        return txManagerInterceptor.around(point);
-    }
-}
-
-
-```
-
-3. 配置tx.properties下TxManager的服务地址。
-
-
-```
-
-#txmanager地址
-url=http://127.0.0.1:8899/tx/manager/
-
-```
-
-
-
-
+[motan版本](https://gitee.com/zfvipCase/motan-lcn-demo)
