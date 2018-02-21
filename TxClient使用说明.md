@@ -27,11 +27,10 @@
 ```
 
 <dependency>
-	<groupId>com.codingapi</groupId>
-	<artifactId>transaction-springcloud</artifactId>
-	<version>{lcn.last.version}</version>
+   <groupId>com.codingapi</groupId>
+   <artifactId>transaction-springcloud</artifactId>
+   <version>{lcn.last.version}</version>
 </dependency>
-
 
 <dependency>
     <groupId>com.codingapi</groupId>
@@ -47,10 +46,6 @@
 
 
 ```
-
-
-### 配置步骤 
-
 
 ## 配置tx-manager的url地址。有两种方式
 
