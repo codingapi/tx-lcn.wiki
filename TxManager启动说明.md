@@ -57,6 +57,11 @@ spring.resources.static-locations=classpath:/static/
 #######################################txmanager-end#################################################
 
 
+#zookeeper地址
+#spring.cloud.zookeeper.connect-string=127.0.0.1:2181
+
+#eureka 地址
+eureka.client.service-url.defaultZone=http://127.0.0.1:8761/eureka/
 
 #######################################redis-start#################################################
 #redis 配置文件，根据情况选择集群或者单机模式
@@ -117,7 +122,7 @@ tm.compensate.auto=false
 #*注意当请求补偿决策时，需要补偿服务返回"SUCCESS"字符串以后才可以执行自动补偿。
 #请求补偿结果通知则只需要接受通知即可。
 #请求补偿的样例数据格式:
-#{"groupId":"TtQxTwJP","action":"compensate","json":"{\"address\":\"133.133.5.100:8081\",\"className\":\"com.example.demo.service.impl.DemoServiceImpl\",\"currentTime\":1511356150413,\"data\":\"C5IBLWNvbS5leGFtcGxlLmRlbW8uc2VydmljZS5pbXBsLkRlbW9TZXJ2aWNlSW1wbAwSBHNhdmUbehBqYXZhLmxhbmcuT2JqZWN0GAAQARwjeg9qYXZhLmxhbmcuQ2xhc3MYABABJCo/cHVibGljIGludCBjb20uZXhhbXBsZS5kZW1vLnNlcnZpY2UuaW1wbC5EZW1vU2VydmljZUltcGwuc2F2ZSgp\",\"groupId\":\"TtQxTwJP\",\"methodStr\":\"public int com.example.demo.service.impl.DemoServiceImpl.save()\",\"model\":\"demo1\",\"state\":0,\"time\":36,\"txGroup\":{\"groupId\":\"TtQxTwJP\",\"hasOver\":1,\"isCommit\":0,\"list\":[{\"address\":\"133.133.5.100:8899\",\"isCommit\":0,\"isGroup\":0,\"kid\":\"wnlEJoSl\",\"methodStr\":\"public int com.example.demo.service.impl.DemoServiceImpl.save()\",\"model\":\"demo2\",\"modelIpAddress\":\"133.133.5.100:8082\",\"modelName\":\"/133.133.5.100:64153\",\"notify\":1,\"uniqueKey\":\"bc13881a5d2ab2ace89ae5d34d608447\"}],\"nowTime\":0,\"startTime\":1511356150379,\"state\":1},\"uniqueKey\":\"be6eea31e382f1f0878d07cef319e4d7\"}"}
+#{"groupId":"TtQxTwJP","action":"compensate","json":"{\"address\":\"133.133.5.100:8081\",\"className\":\"com.example.demo.service.impl.DemoServiceImpl\",\"currentTime\":1511356150413,\"data\":\"C5IBLWNvbS5leGFtcGxlLmRlbW8uc2VydmljZS5pbXBsLkRlbW9TZXJ2aWNlSW1wbAwSBHNhdmUbehBqYXZhLmxhbmcuT2JqZWN0GAAQARwjeg9qYXZhLmxhbmcuQ2xhc3MYABABJCo/cHVibGljIGludCBjb20uZXhhbXBsZS5kZW1vLnNlcnZpY2UuaW1wbC5EZW1vU2VydmljZUltcGwuc2F2ZSgp\",\"groupId\":\"TtQxTwJP\",\"methodStr\":\"public int com.example.demo.service.impl.DemoServiceImpl.save()\",\"model\":\"demo1\",\"state\":0,\"time\":36,\"txGroup\":{\"groupId\":\"TtQxTwJP\",\"hasOver\":1,\"isCompensate\":0,\"list\":[{\"address\":\"133.133.5.100:8899\",\"isCompensate\":0,\"isGroup\":0,\"kid\":\"wnlEJoSl\",\"methodStr\":\"public int com.example.demo.service.impl.DemoServiceImpl.save()\",\"model\":\"demo2\",\"modelIpAddress\":\"133.133.5.100:8082\",\"channelAddress\":\"/133.133.5.100:64153\",\"notify\":1,\"uniqueKey\":\"bc13881a5d2ab2ace89ae5d34d608447\"}],\"nowTime\":0,\"startTime\":1511356150379,\"state\":1},\"uniqueKey\":\"be6eea31e382f1f0878d07cef319e4d7\"}"}
 #请求补偿的返回数据样例数据格式:
 #SUCCESS
 #请求补偿结果通知的样例数据格式:
@@ -127,12 +132,11 @@ tm.compensate.notifyUrl=http://ip:port/path
 #补偿失败，再次尝试间隔（秒），最大尝试次数3次，当超过3次即为补偿失败,失败的数据依旧还会存在TxManager下。
 tm.compensate.tryTime=30
 
-#各事务模块自动补偿的时间上限(秒)
+#各事务模块自动补偿的时间上限(毫秒)
 #指的是模块执行自动超时的最大时间，该最大时间若过段会导致事务机制异常，该时间必须要模块之间通讯的最大超过时间。
 #例如，若模块A与模块B，请求超时的最大时间是5秒，则建议改时间至少大于5秒。
-tm.auto.compensate.limit=20
+tm.compensate.maxWaitTime=5000
 #######################################LCN-end#################################################
-
 
 
 ```
@@ -149,22 +153,21 @@ tm.auto.compensate.limit=20
 
 
 
-## FQA
+## FQA 如何修改服务发现依赖例如替换为zookeeper。
 
-1. 如何修改服务发现依赖例如替换为zookeeper。
-
-修改pom依赖为zookeeper依赖
-
-重写MicroService的实现
+1. 修改服务发现为zookeeper
 
 ```
-public interface MicroService {
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-zookeeper-discovery</artifactId>
+    </dependency>
+```
 
-    String  tmKey = "tx-manager";
+2. 修改配置文件服务发现连接地址
 
-    TxServer getServer();
-
-    TxState getState();
-}
+```
+#zookeeper地址
+spring.cloud.zookeeper.connect-string=127.0.0.1:2181
 
 ```
