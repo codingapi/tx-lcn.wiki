@@ -1,22 +1,24 @@
-# 如何向TX-LCN贡献代码
-## 概述
-TX-LCN遵循Apache 2.0开源协议，我们欢迎所有人向TX-LCN项目贡献代码，为开源社区贡献力量。
+# How to contribute code to TX-LCN
 
-## 流程
+## Overview
 
-1. （可选）提交Issue，说明你想要增加或修改的功能，我们会与你进行讨论修改的可行性并给出开发的建议。
-2. （可选）你也可以认领Issue列表中已有的问题，在Issue中留言告知我们。
-3. 开始开发，TX-LCN的开发流程基于Github flow，请参考[Understanding the GitHub Flow](https://guides.github.com/introduction/flow/)
-    1. fork TX-LCN仓库(详细步骤请参考[Working with forks](https://help.github.com/articles/working-with-forks/))
-    2. 在你的仓库中创建新的分支并提交代码。
-    3. 创建pull request
-    4. 我们会review你的代码并给出修改的建议。
-    5. 代码符合要求后，我们会将代码合并到主分支。
-4. 我们会把你的名字更新到TX-LCN的贡献者列表，感谢你对TX-LCN的贡献！
+TX-LCN follows Apache 2.0 Open Source Protocol. We welcome everyone to contribute code to the TX-LCN project and contribute to the open source community.
 
-## 要求
+## Technological process
 
-1. 所有TX-LCN源文件头需要包含Apache 2.0协议：
+1. (Optional) Submit the Issue to indicate the functionality you want to add or modify. We will discuss the feasibility of the modification with you and give suggestions for development.
+2. (Optional) You can also identify the existing problems in the Issue list and leave a message to us in the Issue.
+3. Start development, TX-LCN development process based on Github flow, see [Understanding the GitHub Flow] (https://guides.github.com/introduction/flow/)
+    1. fork TX-LCN repertory(For detailed steps, please refer to [Working with forks](https://help.github.com/articles/working-with-forks/))
+    2. Create new branches in your warehouse and submit code.
+    3. create pull request
+    4. We will review your code and give suggestions for modifications.
+    5. Once the code meets the requirements, we merge the code into the main branch.
+4. We will update your name to the list of TX-LCN contributors. Thank you for your contribution to TX-LCN!
+
+## Requirement
+
+1. All TX-LCN source files need to include Apache 2.0 protocol:
 
     ```
     /*
@@ -35,9 +37,9 @@ TX-LCN遵循Apache 2.0开源协议，我们欢迎所有人向TX-LCN项目贡献�
      * limitations under the License.
      */
     ```
-2. 代码注释规范尽量使用英文注释，并使用清晰的描述语句，提交Pull Request前请使用[git rebase](Using Git rebase)功能完善提交记录。
-3. 代码格式请参考[Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)或已有的源文件，保持风格一致。
-4. 开发过程中如果遇到问题可以随时通过Issue与我们联系。
+2. Code annotation specifications try to use English annotations, and use clear descriptive statements. Before submitting Pull Request, please use the [git rebase] (Use Git rebase) function to improve the submission record.
+3. Refer to [Google Java Style Guide] (https://google.github.io/styleguide/javaguide.html) or existing source files for consistent style.
+4. If you encounter problems in the development process, you can contact us through Issue at any time.
 
-## 如何更新 Wiki
-对于文档性的介绍我们都在官网更新，官网docs项目在[txlcn-docs](https://github.com/codingapi/txlcn-docs)，你可以提交pull request来修改这些文件，我们会将更新合并到官网页面中。
+## How to update Wiki
+For documentary introductions, we are updating the official website. The official website docs project is in [txlcn-docs] (https://github.com/coding api/txlcn-docs). You can submit pull requests to modify these files. We will merge the updates into the official website.
