@@ -30,7 +30,7 @@ TX-LCN是一款高性能、易于使用的分布式事务框架。
     * [TM管理手册](https://txlcn.org/zh-cn/docs/manageradmin.html)
     * [问题排查手册](https://txlcn.org/zh-cn/docs/debug.html)
     * [性能测试](https://txlcn.org/zh-cn/docs/test.html)
-* [开发指南](en_developguide)
+* [开发指南](zh_developguide)
 * [常见问题](https://txlcn.org/zh-cn/docs/fqa.html)
 
 

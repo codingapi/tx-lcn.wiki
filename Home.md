@@ -31,7 +31,7 @@ TX-LCN is a high-performance and easy-to-use distributed transaction framework.
     * [Cluster configuration](https://txlcn.org/en-us/docs/manageradmin.html)
     * [Debug configuration](https://txlcn.org/en-us/docs/debug.html)
     * [Performance test report](https://txlcn.org/en-us/docs/test.html)
-* [Develop Guide](zh_developguide)
+* [Develop Guide](en_developguide)
 * [FAQ](https://txlcn.org/en-us/docs/fqa.html)
 
 
