@@ -1,1 +1,1 @@
-Copyright © 2017 codinapi team
+Copyright © 2017-2019 CodingApi
