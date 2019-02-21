@@ -4,34 +4,34 @@
 
 [中文文档](zh_home)
 
-## 概述
+## Overview
 
-TX-LCN是一款高性能、易于使用的分布式事务框架。
+TX-LCN is a high-performance and easy-to-use distributed transaction framework.
 
 
-## 功能特点
+## Features
 
-* 无侵入式支持分布式事务。
-* 支持多种模式混合使用。
-* 支持关系型数据、NoSQL数据库。
-* 支持SpringCloud Dubbo等RPC框架。
-* 支持负载均衡与集群化部署。
-* 高性能与高稳定性。
+* Non-intrusive support for distributed transactions.
+* Support multiple modes of mixed use.
+* Support relational data, NoSQL database.
+* Support RPC frameworks such as Spring Cloud Dubbo.
+* Support load balancing and cluster deployment.
+* High performance and high stability.
 
-## 文档索引
+## Contents
 
-* 快速入门
-    * [简单调用示例](https://txlcn.org/en-us/docs/start.html)
-    * [Dubbo配置](https://txlcn.org/en-us/docs/demo/dubbo.html)
-    * [SpringCloud配置](https://txlcn.org/en-us/docs/demo/springcloud.html)
-* 用户指南
-    * [TC配置手册](https://txlcn.org/en-us/docs/setting/client.html)
-    * [TM配置手册](https://txlcn.org/en-us/docs/setting/manager.html)
-    * [集群配置](https://txlcn.org/en-us/docs/setting/distributed.html)
-    * [TM管理手册](https://txlcn.org/en-us/docs/manageradmin.html)
-    * [问题排查手册](https://txlcn.org/en-us/docs/debug.html)
-    * [性能测试](https://txlcn.org/en-us/docs/test.html)
-* [开发指南](en_developguide)
-* [常见问题](https://txlcn.org/en-us/docs/fqa.html)
+* Quick Start
+    * [Quick Start](https://txlcn.org/en-us/docs/start.html)
+    * [Dubbo environment](https://txlcn.org/en-us/docs/demo/dubbo.html)
+    * [SpringCloud environment](https://txlcn.org/en-us/docs/demo/springcloud.html)
+* User Guide
+    * [TC manual](https://txlcn.org/en-us/docs/setting/client.html)
+    * [TM manual](https://txlcn.org/en-us/docs/setting/manager.html)
+    * [Cluster configuration](https://txlcn.org/en-us/docs/setting/distributed.html)
+    * [Cluster configuration](https://txlcn.org/en-us/docs/manageradmin.html)
+    * [Debug configuration](https://txlcn.org/en-us/docs/debug.html)
+    * [Performance test report](https://txlcn.org/en-us/docs/test.html)
+* [Develop Guide](zh_developguide)
+* [FAQ](https://txlcn.org/en-us/docs/fqa.html)
 
 
