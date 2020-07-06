@@ -40,6 +40,3 @@ TX-LCN follows Apache 2.0 Open Source Protocol. We welcome everyone to contribut
 2. Code annotation specifications try to use English annotations, and use clear descriptive statements. Before submitting Pull Request, please use the [git rebase] (Use Git rebase) function to improve the submission record.
 3. Refer to [Google Java Style Guide] (https://google.github.io/styleguide/javaguide.html) or existing source files for consistent style.
 4. If you encounter problems in the development process, you can contact us through Issue at any time.
-
-## How to update Wiki
-For documentary introductions, we are updating the official website. The official website docs project is in [txlcn-docs] (https://github.com/coding api/txlcn-docs). You can submit pull requests to modify these files. We will merge the updates into the official website.
