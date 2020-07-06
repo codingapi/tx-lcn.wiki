@@ -38,6 +38,3 @@ TX-LCN遵循Apache 2.0开源协议，我们欢迎所有人向TX-LCN项目贡献�
 2. 代码注释规范尽量使用英文注释，并使用清晰的描述语句，提交Pull Request前请使用[git rebase](Using Git rebase)功能完善提交记录。
 3. 代码格式请参考[Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)或已有的源文件，保持风格一致。
 4. 开发过程中如果遇到问题可以随时通过Issue与我们联系。
-
-## 如何更新 Wiki
-对于文档性的介绍我们都在官网更新，官网docs项目在[txlcn-docs](https://github.com/codingapi/txlcn-docs)，你可以提交pull request来修改这些文件，我们会将更新合并到官网页面中。
