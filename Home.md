@@ -1,6 +1,6 @@
 # TX-LCN
 
-> https://www.txlcn.org
+> https://www.codingapi.com/docs/txlcn-preface/
 
 [中文文档](zh_home)
 
@@ -18,20 +18,6 @@ TX-LCN is a high-performance and easy-to-use distributed transaction framework.
 * Support load balancing and cluster deployment.
 * High performance and high stability.
 
-## Contents
 
-* Quick Start
-    * [Quick Start](https://txlcn.org/en-us/docs/start.html)
-    * [Dubbo environment](https://txlcn.org/en-us/docs/demo/dubbo.html)
-    * [SpringCloud environment](https://txlcn.org/en-us/docs/demo/springcloud.html)
-* User Guide
-    * [TC manual](https://txlcn.org/en-us/docs/setting/client.html)
-    * [TM manual](https://txlcn.org/en-us/docs/setting/manager.html)
-    * [Cluster configuration](https://txlcn.org/en-us/docs/setting/distributed.html)
-    * [Cluster configuration](https://txlcn.org/en-us/docs/manageradmin.html)
-    * [Debug configuration](https://txlcn.org/en-us/docs/debug.html)
-    * [Performance test report](https://txlcn.org/en-us/docs/test.html)
-* [Develop Guide](en_developguide)
-* [FAQ](https://txlcn.org/en-us/docs/fqa.html)
 
 
